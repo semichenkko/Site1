@@ -1,0 +1,21 @@
+# Вариант без Docker. Положить в /etc/systemd/system/telegram-agent.service
+[Unit]
+Description=Telegram Claude agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=agent
+WorkingDirectory=/home/agent/telegram-agent
+EnvironmentFile=/home/agent/telegram-agent/.env
+ExecStart=/home/agent/telegram-agent/.venv/bin/python -m agent_bot
+Restart=always
+RestartSec=5
+# не даём агенту трогать систему за пределами домашней папки
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/home/agent
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

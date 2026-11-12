@@ -1,0 +1,17 @@
+services:
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      WORKSPACE_DIR: /home/agent/workspace
+      DATA_DIR: /home/agent/data
+    volumes:
+      - ./workspace:/home/agent/workspace
+      - ./data:/home/agent/data
+      # чтобы `claude` в контейнере хранил свои сессии между перезапусками (для /resume)
+      - ./data/claude:/home/agent/.claude
+    restart: unless-stopped
+    # предохранители от «съел весь сервер»
+    mem_limit: 2g
+    cpus: 1.5
+    pids_limit: 512
